@@ -83,7 +83,7 @@ int ogs_nas_parse_s_nssai(
 typedef struct ogs_nas_service_level_aa_container_s {
     uint16_t length;
     void *buffer;
-} __attribute__ ((packed)) ogs_nas_service_level_aa_container_t;
+} OGS_NAS_IE_ATTR ogs_nas_service_level_aa_container_t;
 
 /* 9.11.3.1 5GMM capability
  * O TLV 3-15 */
@@ -528,7 +528,7 @@ typedef struct ogs_nas_mapped_nssai_s {
 typedef struct ogs_nas_message_container_s {
     uint16_t length;
     void *buffer;
-} __attribute__ ((packed)) ogs_nas_message_container_t;
+} OGS_NAS_IE_ATTR ogs_nas_message_container_t;
 
 /* 9.11.3.36 Network slicing indication
  * O TV 1 */
@@ -768,21 +768,21 @@ typedef struct ogs_nas_additional_request_result_s ogs_nas_5gs_additional_reques
 typedef struct ogs_nas_nssrg_information_s {
     uint16_t length;
     void *buffer;
-} __attribute__ ((packed)) ogs_nas_nssrg_information_t;
+} OGS_NAS_IE_ATTR ogs_nas_nssrg_information_t;
 
 /* 9.11.3.86 Extended CAG information list
  * O TLV-E 3-n */
 typedef struct ogs_nas_extended_cag_information_list_s {
     uint16_t length;
     void *buffer;
-} __attribute__ ((packed)) ogs_nas_extended_cag_information_list_t;
+} OGS_NAS_IE_ATTR ogs_nas_extended_cag_information_list_t;
 
 /* 9.11.3.87 NSAG information
  * O TLV-E 10-n */
 typedef struct ogs_nas_nsag_information_s {
     uint16_t length;
     void *buffer;
-} __attribute__ ((packed)) ogs_nas_nsag_information_t;
+} OGS_NAS_IE_ATTR ogs_nas_nsag_information_t;
 
 /* 9.11.3.91 Priority indicator
  * O TV 1 */
@@ -796,21 +796,21 @@ ED3(uint8_t type:4;,
  * O TLV 11-137 */
 typedef struct ogs_nas_snpn_list_s {
     uint8_t length;
-    void *buffer;
+    uint8_t buffer[8];
 } __attribute__ ((packed)) ogs_nas_snpn_list_t;
 
 /* 9.11.3.93 N3IWF identifier
  * O TLV 7-n */
 typedef struct ogs_nas_n3iwf_identifier_s {
     uint8_t length;
-    void *buffer;
+    uint8_t buffer[8];
 } __attribute__ ((packed)) ogs_nas_n3iwf_identifier_t;
 
 /* 9.11.3.94 TNAN information
  * O TLV 3-n */
 typedef struct ogs_nas_tnan_information_s {
     uint8_t length;
-    void *buffer;
+    uint8_t buffer[8];
 } __attribute__ ((packed)) ogs_nas_tnan_information_t;
 
 /* 9.11.3.95 RAN timing synchronization
@@ -826,13 +826,13 @@ ED2(uint8_t spare:7;,
 typedef struct ogs_nas_extended_ladn_information_s {
     uint16_t length;
     void *buffer;
-} __attribute__ ((packed)) ogs_nas_extended_ladn_information_t;
+} OGS_NAS_IE_ATTR ogs_nas_extended_ladn_information_t;
 
 /* 9.11.3.97 Alternative NSSAI
  * O TLV 2-146 */
 typedef struct ogs_nas_alternative_nssai_s {
     uint8_t length;
-    void *buffer;
+   uint8_t buffer[8];
 } __attribute__ ((packed)) ogs_nas_alternative_nssai_t;
 
 /* 9.11.3.98 Type 6 IE container
@@ -840,7 +840,7 @@ typedef struct ogs_nas_alternative_nssai_s {
 typedef struct ogs_nas_type_6_ie_container_s {
     uint16_t length;
     void *buffer;
-} __attribute__ ((packed)) ogs_nas_type_6_ie_container_t;
+} OGS_NAS_IE_ATTR ogs_nas_type_6_ie_container_t;
 
 /* 9.11.3.99 Non-3GPP access path switching indication
  * O TLV 3 */
@@ -855,13 +855,13 @@ ED2(uint8_t spare:7;,
 typedef struct ogs_nas_s_nssai_location_validity_information_s {
     uint16_t length;
     void *buffer;
-} __attribute__ ((packed)) ogs_nas_s_nssai_location_validity_information_t;
+} OGS_NAS_IE_ATTR ogs_nas_s_nssai_location_validity_information_t;
 
 /* 9.11.3.101 S-NSSAI time validity information
  * O TLV 23-257 */
 typedef struct ogs_nas_s_nssai_time_validity_information_s {
     uint8_t length;
-    void *buffer;
+    uint8_t buffer[8];
 } __attribute__ ((packed)) ogs_nas_s_nssai_time_validity_information_t;
 
 /* 9.11.3.102 Non-3GPP path switching information
@@ -877,7 +877,7 @@ ED2(uint8_t spare:7;,
 typedef struct ogs_nas_partial_nssai_s {
     uint16_t length;
     void *buffer;
-} __attribute__ ((packed)) ogs_nas_partial_nssai_t;
+} OGS_NAS_IE_ATTR ogs_nas_partial_nssai_t;
 
 /* 9.11.3.104 AUN3 indication
  * O TLV 3 */
@@ -910,14 +910,14 @@ typedef struct ogs_nas_aun3_device_security_key_s {
 ED2(uint8_t spare:6;,
     uint8_t askt:2;)
     uint8_t length_of_key_content;
-    void *key_content;
+    uint8_t key_content[8];
 } __attribute__ ((packed)) ogs_nas_aun3_device_security_key_t;
 
 /* 9.11.3.108 On-demand NSSAI
  * O TLV 5-210 */
 typedef struct ogs_nas_on_demand_nssai_s {
     uint8_t length;
-    void *buffer;
+    uint8_t buffer[8];
 } __attribute__ ((packed)) ogs_nas_on_demand_nssai_t;
 
 /* 9.11.3.109 Extended 5GMM cause
@@ -1058,7 +1058,7 @@ typedef struct ogs_nas_integrity_protection_maximum_data_rate_s {
 typedef struct ogs_nas_mapped_eps_bearer_contexts_s {
     uint16_t length;
     void *buffer;
-} __attribute__ ((packed)) ogs_nas_mapped_eps_bearer_contexts_t;
+} OGS_NAS_IE_ATTR ogs_nas_mapped_eps_bearer_contexts_t;
 
 /* 9.11.4.9 Maximum number of supported packet filters
  * O TV 3 */
@@ -1191,7 +1191,7 @@ typedef struct ogs_nas_qos_rule_s {
 typedef struct ogs_nas_qos_rules_s {
     uint16_t length;
     void *buffer;
-} __attribute__ ((packed)) ogs_nas_qos_rules_t;
+} OGS_NAS_IE_ATTR ogs_nas_qos_rules_t;
 
 int ogs_nas_build_qos_rules(ogs_nas_qos_rules_t *rules,
         ogs_nas_qos_rule_t *rule, int num_of_rule);
@@ -1301,14 +1301,14 @@ ED2(uint8_t spare:6;,
 typedef struct ogs_nas_requested_mbs_container_s {
     uint16_t length;
     void *buffer;
-} __attribute__ ((packed)) ogs_nas_requested_mbs_container_t;
+} OGS_NAS_IE_ATTR ogs_nas_requested_mbs_container_t;
 
 /* 9.11.4.31 Received MBS container
  * O TLV-E 9-65538 */
 typedef struct ogs_nas_received_mbs_container_s {
     uint16_t length;
     void *buffer;
-} __attribute__ ((packed)) ogs_nas_received_mbs_container_t;
+} OGS_NAS_IE_ATTR ogs_nas_received_mbs_container_t;
 
 /* 9.11.4.32 PDU session pair ID
  * O TLV 3 */
@@ -1329,20 +1329,20 @@ typedef struct ogs_nas_rsn_s {
 typedef struct ogs_nas_n3qai_s {
     uint16_t length;
     void *buffer;
-} __attribute__ ((packed)) ogs_nas_n3qai_t;
+} OGS_NAS_IE_ATTR ogs_nas_n3qai_t;
 
 /* 8.11.4.37 Non-3GPP delay budget
  * O TLV-E 6-n */
 typedef struct ogs_nas_non_3gpp_delay_budget_s {
     uint16_t length;
     void *buffer;
-} __attribute__ ((packed)) ogs_nas_non_3gpp_delay_budget_t;
+} OGS_NAS_IE_ATTR ogs_nas_non_3gpp_delay_budget_t;
 
 /* 9.11.4.38 URSP rule enforcement reports
  * O TLV 4-n */
 typedef struct ogs_nas_ursp_rule_enforcement_reports_s {
     uint8_t length;
-    void *buffer;
+    uint8_t buffer[8];
 } __attribute__ ((packed)) ogs_nas_ursp_rule_enforcement_reports_t;
 
 /* 9.11.4.39 Protocol description
@@ -1350,13 +1350,13 @@ typedef struct ogs_nas_ursp_rule_enforcement_reports_s {
 typedef struct ogs_nas_protocol_description_s {
     uint16_t length;
     void *buffer;
-} __attribute__ ((packed)) ogs_nas_protocol_description_t;
+} OGS_NAS_IE_ATTR ogs_nas_protocol_description_t;
 
 /* 9.11.4.40 ECN marking for L4S indication
  * O TLV 2-257 */
 typedef struct ogs_nas_ecn_marking_for_l4s_indication_s {
     uint8_t length;
-    void *buffer;
+    uint8_t buffer[8];
 } __attribute__ ((packed)) ogs_nas_ecn_marking_for_l4s_indication_t;
 
 /* 9.11.4.41 Non-3GPP device information
@@ -1364,7 +1364,7 @@ typedef struct ogs_nas_ecn_marking_for_l4s_indication_s {
 typedef struct ogs_nas_non_3gpp_device_information_s {
     uint16_t length;
     void *buffer;
-} __attribute__ ((packed)) ogs_nas_non_3gpp_device_information_t;
+} OGS_NAS_IE_ATTR ogs_nas_non_3gpp_device_information_t;
 
 #ifdef __cplusplus
 }

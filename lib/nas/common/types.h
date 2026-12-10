@@ -843,7 +843,7 @@ typedef struct ogs_nas_registration_wait_range_s {
  * O TLV 2-n */
 typedef struct ogs_nas_list_of_plmns_to_be_used_in_disaster_condition_s {
     uint8_t length;
-    void *buffer;
+    uint8_t buffer[8];
 } __attribute__ ((packed)) ogs_nas_list_of_plmns_to_be_used_in_disaster_condition_t;
 
 /* 9.9.3.77 PLMN identity
@@ -1002,7 +1002,7 @@ ED3(uint8_t type:4;,
 typedef struct ogs_nas_extended_protocol_configuration_options_s {
     uint16_t length;
     void *buffer;
-} __attribute__ ((packed)) ogs_nas_extended_protocol_configuration_options_t;
+} OGS_NAS_IE_ATTR ogs_nas_extended_protocol_configuration_options_t;
 
 /* 9.9.4.28 Serving PLMN rate control
  * O TLV 4 */

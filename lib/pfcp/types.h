@@ -893,7 +893,7 @@ ED6(uint8_t     spare1:3;,
     uint32_t    security_parameter_index;
     uint32_t    flow_label;
     uint32_t    sdf_filter_id;
-} __attribute__ ((packed)) ogs_pfcp_sdf_filter_t;
+} OGS_NAS_IE_ATTR ogs_pfcp_sdf_filter_t;
 
 int16_t ogs_pfcp_build_sdf_filter(
         ogs_tlv_octet_t *octet, ogs_pfcp_sdf_filter_t *filter,

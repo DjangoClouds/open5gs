@@ -3379,7 +3379,7 @@ bool amf_ue_is_rat_restricted(amf_ue_t *amf_ue)
     rat = amf_ue_rat_type(amf_ue);
 
     OpenAPI_list_for_each(amf_ue->rat_restrictions, node) {
-        if (node->data == (void *)rat) {
+        if (get_addr(node->data) == (unsigned long)rat) {
             return true;
         }
     }

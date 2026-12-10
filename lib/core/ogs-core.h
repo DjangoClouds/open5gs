@@ -70,6 +70,21 @@
 extern "C" {
 #endif
 
+#ifdef __CHERI__
+    #include <cheriintrin.h>
+    #define get_addr(p) cheri_address_get(p)
+    #define int_to_ptr(val) ((void *)cheri_address_set((void *)0, (ptraddr_t)(val)))
+#else
+    #define get_addr(p) ((uintptr_t)(p))
+    #define int_to_ptr(val) ((void *)(val))
+#endif
+
+#ifdef __CHERI_PURE_CAPABILITY__
+#define OGS_NAS_IE_ATTR
+#else
+#define OGS_NAS_IE_ATTR __attribute__((packed))
+#endif
+
 extern int __ogs_mem_domain;
 extern int __ogs_sock_domain;
 extern int __ogs_event_domain;

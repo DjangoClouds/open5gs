@@ -1483,7 +1483,7 @@ int hss_handle_change_event(const bson_t *document)
                     if (!strcmp(child2_key,
                             "request_cancel_location") &&
                             BSON_ITER_HOLDS_BOOL(&child2_iter)) {
-                        send_clr_flag = (char *)bson_iter_bool(&child2_iter);
+                        send_clr_flag = bson_iter_bool(&child2_iter);
                     } else if (!strncmp(child2_key,
                                 OGS_ACCESS_RESTRICTION_DATA_STRING,
                                 strlen(OGS_ACCESS_RESTRICTION_DATA_STRING))) {

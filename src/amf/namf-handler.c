@@ -748,7 +748,7 @@ static int update_rat_res_add_one(cJSON *restriction,
         return OGS_ERROR;
     }
 
-    restr = (void *) OpenAPI_rat_type_FromString(cJSON_GetStringValue(restriction));
+    restr = int_to_ptr(OpenAPI_rat_type_FromString(cJSON_GetStringValue(restriction)));
     if (!restr) {
         ogs_error("No restr");
         return OGS_ERROR;
