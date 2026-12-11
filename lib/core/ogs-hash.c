@@ -81,7 +81,7 @@ ogs_hash_t *ogs_hash_make(void)
     ht->count = 0;
     ht->max = INITIAL_MAX;
     ht->seed = (unsigned int)((now >> 32) ^ now ^ 
-                              (uintptr_t)ht ^ (uintptr_t)&now) - 1;
+                              get_addr(ht) ^ get_addr(&now)) - 1;
     ht->array = alloc_array(ht, ht->max);
     ht->hash_func = NULL;
 
